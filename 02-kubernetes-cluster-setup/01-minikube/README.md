@@ -19,5 +19,29 @@ Build and operate a single-node Kubernetes cluster using Minikube on AWS Ubuntu 
 6. Practice Pods, Deployments and Services.
 7. Troubleshoot cluster issues.
 
-## Lab status
-In progress.
+## Installation and Cluster Creation
+
+### Installed tools
+
+- Docker Engine: 29.10.1
+- Minikube: v1.39.0
+- Kubernetes: v1.37.0
+- kubectl: Installed
+- Minikube driver: Docker
+
+### Start the cluster
+
+
+minikube start --driver=docker --cpus=2 --memory=2200mb
+
+
+### Initial cluster observations
+
+- Minikube control-plane node created successfully.
+- API server, etcd, scheduler and controller manager started.
+- Initial node status was `NotReady`.
+- CoreDNS and storage provisioner were initially `Pending`.
+
+### Learning
+
+A successfully started Minikube cluster is not necessarily immediately Ready. Kubernetes needs time to initialize node conditions and system workloads.
