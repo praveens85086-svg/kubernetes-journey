@@ -83,3 +83,36 @@ All system Pods reached Running status:
 
 A cluster may initially show NotReady while system components initialize.
 Wait and verify node conditions and system Pod health before deploying applications.
+
+## Deploying Nginx
+
+Created an Nginx Deployment with three replicas.
+
+### Command
+
+kubectl create deployment nginx --image=nginx:latest --replicas=3
+
+### Kubernetes resources created
+
+- Deployment: nginx
+- ReplicaSet: nginx-598cc96cd9
+- Pods: 3 Nginx Pods
+
+### Verification
+
+kubectl get deployments
+kubectl get replicasets
+kubectl get pods -o wide
+
+### Observations
+
+- All three Nginx Pods reached Running status.
+- Each Pod runs one Nginx container.
+- All Pods were scheduled on the Minikube node.
+- Each Pod received its own internal IP address.
+
+### Key learning
+
+A Deployment manages a ReplicaSet, and the ReplicaSet maintains the desired number of Pods.
+
+If a Pod fails or disappears, Kubernetes attempts to create a replacement.
