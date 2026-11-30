@@ -45,3 +45,41 @@ minikube start --driver=docker --cpus=2 --memory=2200mb
 ### Learning
 
 A successfully started Minikube cluster is not necessarily immediately Ready. Kubernetes needs time to initialize node conditions and system workloads.
+
+## Cluster Health Verification
+
+After allowing Kubernetes time to initialize, the cluster reached a healthy state.
+
+### Node verification
+
+Command:
+
+kubectl get nodes
+
+Result:
+- Node: minikube
+- Status: Ready
+- Role: control-plane
+- Kubernetes version: v1.37.0
+
+### System Pods verification
+
+Command:
+
+kubectl get pods -A
+
+All system Pods reached Running status:
+
+- CoreDNS
+- etcd
+- kindnet
+- kube-apiserver
+- kube-controller-manager
+- kube-proxy
+- kube-scheduler
+- storage-provisioner
+
+### Key takeaway
+
+A cluster may initially show NotReady while system components initialize.
+Wait and verify node conditions and system Pod health before deploying applications.
